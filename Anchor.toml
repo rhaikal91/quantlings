@@ -1,0 +1,18 @@
+[toolchain]
+package_manager = "pnpm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+quantlings = "Lpv4K8Yb6EqKd5dFqF6dwnbNvGSqiceqPLLe3NYDc45"
+
+[provider]
+cluster = "devnet"
+wallet = ".devnet/deployer.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

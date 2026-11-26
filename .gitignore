@@ -1,0 +1,22 @@
+# keys and local configuration
+.devnet/
+.env
+.env.*
+!.env.example
+
+# build output
+target/
+.anchor/
+test-ledger/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# written by next dev
+AGENTS.md
+
+# Vercel CLI project link
+.vercel/
+
+.DS_Store
