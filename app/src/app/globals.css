@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+/*
+ * Race day at the exchange. The palette comes from the track itself: turf,
+ * the white running rail, tote-board bulbs and jockey silks. Colour blocks are
+ * flat and edges are hard, like the screen-printed posters the art imitates.
+ */
+@theme {
+  --color-turf: #0e3b2b;
+  --color-turf-deep: #0a2c20;
+  --color-infield: #14503a;
+  --color-hedge: #23694d;
+  --color-rail: #f2ead3;
+  --color-chalk: #a9c2b0;
+  --color-tote: #f2b01e;
+  --color-silk: #e8452f;
+  --color-mint: #7ce08a;
+  --color-ink: #10201a;
+  --color-board: #0b1410;
+
+  --font-display: var(--font-alfa), "Rockwell", serif;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-tote: var(--font-doto), ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-turf);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-turf);
+  /* coarse halftone, the same texture as the illustrations */
+  background-image: radial-gradient(rgb(242 234 211 / 0.045) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+  color: var(--color-rail);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-tote);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tote);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 4px;
+  background: var(--color-tote);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.1;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out,
+    background-color 120ms;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn:hover:not(:disabled) {
+  background: #ffc53d;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+.btn:disabled {
+  background: var(--color-hedge);
+  color: var(--color-chalk);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--color-rail);
+  border-color: var(--color-hedge);
+  box-shadow: none;
+}
+
+.btn-quiet:hover:not(:disabled) {
+  background: var(--color-infield);
+}
+
+.btn-quiet:active:not(:disabled) {
+  transform: none;
+}
+
+.btn-rail {
+  background: var(--color-rail);
+}
+
+.btn-rail:hover:not(:disabled) {
+  background: #fff8e2;
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.875rem;
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+/* ----------------------------------------------------------------- panels */
+
+.panel {
+  background: var(--color-turf-deep);
+  border: 1.5px solid var(--color-hedge);
+  border-radius: 6px;
+}
+
+/* a betting slip: the one light surface on the green */
+.ticket {
+  background: var(--color-rail);
+  color: var(--color-ink);
+  border-radius: 3px;
+  --notch: 7px;
+  mask:
+    radial-gradient(var(--notch) at var(--notch) 0, #0000 98%, #000) calc(-1 * var(--notch)) 0 /
+      calc(2 * var(--notch)) 51% repeat-x,
+    radial-gradient(var(--notch) at var(--notch) 100%, #0000 98%, #000) calc(-1 * var(--notch)) 100% /
+      calc(2 * var(--notch)) 51% repeat-x;
+}
+
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--color-hedge);
+  border-radius: 4px;
+  background: var(--color-turf);
+  color: var(--color-rail);
+  font-size: 16px;
+}
+
+.ticket .field {
+  background: #fffaf0;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--color-chalk);
+  font-size: 0.875rem;
+}
+
+.ticket .label {
+  color: #4a5a52;
+}
+
+/* saddle-cloth number */
+.cloth {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tote {
+  font-family: var(--font-tote);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--color-tote);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-hedge);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  text-decoration-color: var(--color-tote);
+}
+
+.checker {
+  background-image:
+    linear-gradient(45deg, var(--color-rail) 25%, transparent 25%, transparent 75%, var(--color-rail) 75%),
+    linear-gradient(45deg, var(--color-rail) 25%, var(--color-ink) 25%, var(--color-ink) 75%, var(--color-rail) 75%);
+  background-size: 12px 12px;
+  background-position:
+    0 0,
+    6px 6px;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.wobble {
+  animation: wobble 0.5s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+.pop {
+  animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.blink {
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wobble,
+  .pop,
+  .blink {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
